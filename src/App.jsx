@@ -209,17 +209,17 @@ function About() {
         </p>
       ))}
       <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
-        <a className="btn primary" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
+        <a className="btn primary" href={`mailto:${site.email}`}>
+          צור קשר
+        </a>
+        <a className="btn" href={site.links.linkedin} target="_blank" rel="noopener noreferrer">
           LinkedIn
         </a>
         <a className="btn" href={site.links.github} target="_blank" rel="noopener noreferrer">
           GitHub
         </a>
         <a className="btn" href={site.links.portfolio} target="_blank" rel="noopener noreferrer">
-          אתר השירות
-        </a>
-        <a className="btn" href={`mailto:${site.email}`}>
-          {site.email}
+          תמיכת מחשבים
         </a>
       </div>
     </section>
