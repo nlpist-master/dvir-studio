@@ -23,13 +23,15 @@ There are no tests or linter. Verify a change by running `npm run build` and che
 
 **Markdown is parsed at build time, not in the browser.** A small plugin in `vite.config.js` turns every imported `.md` into a plain JS object, using `parseAppMd` from `scripts/app-md.js` (`front-matter` + `marked`, both devDependencies). `src/data/apps.js` imports all the MD files with `import.meta.glob`, sorts them by `catalog.order`, and exports `{ categories, apps }`. App objects carry `detailsHtml` (rendered Markdown), not the raw body. Keep parsing out of the client bundle; it once added ~30KB gzip. Any new Node-side tooling (share-page generator, admin UI) should reuse `scripts/app-md.js` instead of parsing the files a second way.
 
-**Routing.** `BrowserRouter` (react-router-dom v6) in `src/main.jsx`; the routes are in `src/App.jsx`: `/` home, `/about`, and `/:slug` app page (an unknown slug shows "not found"). `vercel.json` rewrites any path with no static file to `/index.html`. Real files in `dist/` win over the rewrite, which is how the planned per-app static share pages (`dist/<slug>/index.html`) will be served. Slugs must not collide with reserved paths (`about`, `assets`, `screenshots`, `admin`).
+**Routing.** `BrowserRouter` (react-router-dom v6) in `src/main.jsx`; the routes are in `src/App.jsx`: `/` home, `/about`, and `/:slug` app page (an unknown slug shows "not found"). `vercel.json` rewrites any path with no static file to `/index.html`. Real files in `dist/` win over the rewrite.
+
+**Share pages (WhatsApp previews).** `npm run build` runs `vite build` and then `scripts/build-share-pages.js`, which copies `dist/index.html` to `dist/<slug>/index.html` for each app, with the app's own `<title>`, description, and Open Graph tags. Image URLs are absolute (`site.json` → `url`); an app with no `image` uses `public/og-default.png` (1200×630). The script fails the build if a slug isn't lowercase-kebab or collides with a reserved path (`about`, `admin`, `assets`, `screenshots`, or any name in `public/`). Note: `vite preview` serves these only with a trailing slash (`/bodyland/`); Vercel serves them at `/bodyland`.
 
 The whole UI is in `src/App.jsx`, styled by `src/styles.css` (dark theme, CSS variables on `:root`). The "launch" button opens the real app in a new tab; apps are never embedded or proxied under this domain.
 
 ## Roadmap (agreed with the owner, done in approved stages)
 
-3b: build-time script that writes `dist/<slug>/index.html` with per-app Open Graph tags (absolute image URLs, a default share image) for WhatsApp previews, and fails the build on reserved-slug collisions. 3c: "back to all apps" buttons at the top and bottom, and a "More from Dvir Studio" strip. 4: local-only admin UI (`npm run admin`, bound to localhost, outside the Vite build) that edits the MD and catalog files, processes screenshots to 16:9 in `public/screenshots`, and runs git commit/push after a click confirmation. 5 (optional): Playwright screenshots. 6: favicon and logo (an English "Dvir Studio" wordmark with a "D" mark), a default share image, Hebrew meta tags, accessibility and mobile performance, and the major upgrades of react-router-dom and vite to clear the `npm audit` warnings.
+3c: "back to all apps" buttons at the top and bottom, and a "More from Dvir Studio" strip. 4: local-only admin UI (`npm run admin`, bound to localhost, outside the Vite build) that edits the MD and catalog files, processes screenshots to 16:9 in `public/screenshots`, and runs git commit/push after a click confirmation. 5 (optional): Playwright screenshots. 6: favicon and logo (an English "Dvir Studio" wordmark with a "D" mark), a default share image, Hebrew meta tags, accessibility and mobile performance, and the major upgrades of react-router-dom and vite to clear the `npm audit` warnings.
 
 ## Working rules for this repo
 
@@ -38,3 +40,4 @@ The whole UI is in `src/App.jsx`, styled by `src/styles.css` (dark theme, CSS va
 - Never invent app content (descriptions, tech stacks, capabilities). Ask the owner when information is missing.
 - Don't change deployment settings (`vercel.json`, Vercel project settings) or secrets without explicit approval.
 - UI text is Hebrew and RTL by default.
+- The owner's Windows machine has an Application Control policy that blocks native Node addons (`sharp` failed with ERR_DLOPEN_FAILED). Don't try to bypass it; use pure-JS tools or the browser (canvas) for image work.
