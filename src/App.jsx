@@ -17,26 +17,43 @@ function ScrollToTop() {
   return null;
 }
 
-function Cover({ app, big }) {
+const catColor = (app) => catById[app.category]?.color || "#444";
+const gradient = (app) => `linear-gradient(135deg, ${catColor(app)}, ${catColor(app)}88)`;
+
+// תמונה ראשית בעמוד האפליקציה: צילום מסך אם יש, אחרת רקע צבעוני עם האייקון (או האימוג'י) במרכז
+function Cover({ app }) {
   const [failed, setFailed] = useState(false);
-  const color = catById[app.category]?.color || "#444";
+  const [iconFailed, setIconFailed] = useState(false);
   if (app.image && !failed) {
     return (
       <img
-        className={big ? "cover cover-big" : "cover"}
+        className="cover cover-big"
         src={app.image}
         alt={`צילום מסך של ${app.title}`}
-        loading="lazy"
         onError={() => setFailed(true)}
       />
     );
   }
   return (
-    <div
-      className={big ? "cover cover-big placeholder" : "cover placeholder"}
-      style={{ background: `linear-gradient(135deg, ${color}, ${color}88)` }}
-      aria-hidden="true"
-    >
+    <div className="cover cover-big placeholder" style={{ background: gradient(app) }} aria-hidden="true">
+      {app.icon && !iconFailed ? (
+        <img className="cover-icon" src={app.icon} alt="" onError={() => setIconFailed(true)} />
+      ) : (
+        <span>{app.emoji}</span>
+      )}
+    </div>
+  );
+}
+
+// תמונה ממוזערת מרובעת בכרטיס: אייקון, אחרת צילום מסך, אחרת אימוג'י על רקע צבעוני
+function Thumb({ app }) {
+  const [failed, setFailed] = useState(false);
+  const src = app.icon || app.image;
+  if (src && !failed) {
+    return <img className="thumb" src={src} alt="" loading="lazy" onError={() => setFailed(true)} />;
+  }
+  return (
+    <div className="thumb placeholder" style={{ background: gradient(app) }} aria-hidden="true">
       <span>{app.emoji}</span>
     </div>
   );
@@ -66,8 +83,10 @@ function Card({ app }) {
   const cat = catById[app.category];
   return (
     <Link className="card" to={`/${app.slug}`}>
-      <Cover app={app} />
+      <Thumb app={app} />
       <div className="card-body">
+        <h3>{app.title}</h3>
+        <p>{app.description}</p>
         <div className="card-meta">
           <span className="chip-static">
             {cat?.emoji} {cat?.label}
@@ -75,8 +94,6 @@ function Card({ app }) {
           <PricingBadge pricing={app.pricing} />
           <StatusBadge status={app.status} />
         </div>
-        <h3>{app.title}</h3>
-        <p>{app.description}</p>
       </div>
     </Link>
   );
@@ -157,7 +174,7 @@ function AppPage() {
       <Link className="btn all-apps" to="/">
         → לכל האפליקציות
       </Link>
-      <Cover app={app} big />
+      <Cover app={app} />
       <div className="card-meta" style={{ marginTop: 18 }}>
         <span className="chip-static">
           {cat?.emoji} {cat?.label}

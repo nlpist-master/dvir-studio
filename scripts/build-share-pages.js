@@ -37,7 +37,9 @@ for (const file of fs.readdirSync(appsDir).filter((f) => f.endsWith(".md"))) {
   const app = parseAppMd(fs.readFileSync(path.join(appsDir, file), "utf8"), slug);
   const title = `${app.title} | ${site.brand}`;
   const url = `${site.url}/${slug}`;
-  const image = app.image ? abs(app.image) : `${site.url}/og-default.png`;
+  // סדר עדיפויות: אייקון מרובע (נראה טוב בתמונה הממוזערת המרובעת של ווטסאפ) > צילום מסך > ברירת מחדל
+  const pic = app.icon || app.image;
+  const image = pic ? abs(pic) : `${site.url}/og-default.png`;
 
   const tags = [
     `<meta property="og:type" content="website" />`,
