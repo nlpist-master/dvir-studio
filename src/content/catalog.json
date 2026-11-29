@@ -1,0 +1,29 @@
+{
+  "categories": [
+    {
+      "id": "games",
+      "label": "משחקים",
+      "emoji": "🎮",
+      "color": "#2563eb"
+    },
+    {
+      "id": "kids",
+      "label": "ילדים ולמידה",
+      "emoji": "🧒",
+      "color": "#16a34a"
+    },
+    {
+      "id": "pro",
+      "label": "כלים מקצועיים",
+      "emoji": "🧠",
+      "color": "#9333ea"
+    }
+  ],
+  "order": [
+    "flight-world",
+    "bodyland",
+    "nlpractice",
+    "english-practice-jet2",
+    "nlpractice-2"
+  ]
+}

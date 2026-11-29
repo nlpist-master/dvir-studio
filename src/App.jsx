@@ -1,9 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import site from "./data/site.json";
-import data from "./data/apps.json";
-
-const { categories, apps } = data;
+import { categories, apps } from "./data/apps.js";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
 // כתובות נקיות: /  |  /<slug>  |  /about
@@ -143,7 +141,7 @@ function AppPage() {
       </div>
       <h1 className="app-title">{app.title}</h1>
       <p className="lead">{app.description}</p>
-      <p>{app.details}</p>
+      <div className="details" dangerouslySetInnerHTML={{ __html: app.detailsHtml }} />
 
       <div className="hero-actions" style={{ justifyContent: "flex-start" }}>
         <a className="btn primary" href={app.url} target="_blank" rel="noopener noreferrer">
