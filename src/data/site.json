@@ -1,0 +1,17 @@
+{
+  "brand": "Dvir Studio",
+  "tagline": "אפליקציות, משחקים וכלים שבניתי",
+  "subtitle": "כל מה שבניתי במקום אחד – אפשר להיכנס, לשחק ולנסות. הכול חינמי.",
+  "email": "yosef.dvir.ai@gmail.com",
+  "links": {
+    "portfolio": "https://yosef-it-service.vercel.app/",
+    "linkedin": "https://www.linkedin.com/in/yosef-dvir-a71451278/",
+    "github": "https://github.com/nlpist-master/"
+  },
+  "about": [
+    "אני איש טכנולוגיה עם למעלה מעשר שנות ניסיון בניהול IT ארגוני, שעובר לפיתוח תוכנה והנדסת AI.",
+    "אני לומד בתוכנית פיתוח תוכנה במסלול Python ו-AI ב-ECOM School, ובונה אפליקציות אמיתיות עם Python, FastAPI, React ו-Gemini.",
+    "אני מחפש תפקידי Forward Deployed / AI Solutions / AI Implementation."
+  ],
+  "credit": "פותח ב❤ על ידי יוסף דביר"
+}

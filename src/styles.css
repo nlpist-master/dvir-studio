@@ -1,0 +1,125 @@
+:root {
+  --bg: #0f1420;
+  --panel: #182033;
+  --panel-2: #1f2a42;
+  --text: #eef2fb;
+  --muted: #9fb0cf;
+  --accent: #5b9dff;
+  --radius: 16px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Heebo", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+}
+
+a { color: inherit; text-decoration: none; }
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 20px;
+  background: rgba(15, 20, 32, 0.85);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid #ffffff12;
+}
+.brand { font-weight: 800; font-size: 1.15rem; }
+.top nav { display: flex; gap: 18px; color: var(--muted); }
+.top nav a:hover { color: var(--text); }
+
+.hero {
+  text-align: center;
+  padding: 64px 20px 36px;
+  max-width: 760px;
+  margin: 0 auto;
+}
+.hero h1 { font-size: clamp(1.9rem, 6vw, 3rem); line-height: 1.2; margin: 0 0 12px; font-weight: 800; }
+.hero p { color: var(--muted); font-size: 1.1rem; margin: 0 0 24px; }
+.hero-actions { display: flex; gap: 10px; flex-wrap: wrap; justify-content: center; margin-top: 22px; }
+
+.btn {
+  display: inline-block;
+  padding: 11px 20px;
+  border-radius: 999px;
+  border: 1px solid #ffffff25;
+  background: var(--panel);
+  font-weight: 500;
+  cursor: pointer;
+}
+.btn:hover { background: var(--panel-2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: #07101f; font-weight: 700; }
+.btn.primary:hover { filter: brightness(1.08); }
+
+.section { max-width: 1100px; margin: 0 auto; padding: 24px 20px 56px; }
+.section.narrow { max-width: 760px; }
+
+.chips { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 22px; }
+.chip {
+  font: inherit;
+  color: var(--muted);
+  background: var(--panel);
+  border: 1px solid #ffffff18;
+  padding: 7px 14px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.chip:hover { color: var(--text); }
+.chip.active { background: var(--accent); color: #07101f; border-color: var(--accent); font-weight: 700; }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; }
+
+.card {
+  display: flex;
+  flex-direction: column;
+  background: var(--panel);
+  border: 1px solid #ffffff12;
+  border-radius: var(--radius);
+  overflow: hidden;
+  transition: transform 0.15s, border-color 0.15s;
+}
+.card:hover { transform: translateY(-3px); border-color: var(--accent); }
+.card-body { padding: 16px 18px 20px; }
+.card h3 { margin: 8px 0 6px; font-size: 1.2rem; }
+.card p { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+.cover { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; background: var(--panel-2); }
+.cover-big { border-radius: var(--radius); }
+.placeholder { display: grid; place-items: center; }
+.placeholder span { font-size: 3.4rem; filter: drop-shadow(0 4px 10px #0006); }
+.cover-big.placeholder span { font-size: 5rem; }
+
+.card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.chip-static { font-size: 0.8rem; color: var(--muted); }
+.badge { font-size: 0.75rem; background: #f59e0b22; color: #fbbf24; border: 1px solid #f59e0b55; padding: 1px 9px; border-radius: 999px; }
+
+.back { display: inline-block; color: var(--muted); margin-bottom: 16px; }
+.back:hover { color: var(--text); }
+.app-title { font-size: clamp(1.7rem, 5vw, 2.3rem); margin: 8px 0 6px; line-height: 1.2; }
+.lead { font-size: 1.15rem; }
+
+.tech { margin-top: 28px; background: var(--panel); border: 1px solid #ffffff12; border-radius: 12px; padding: 12px 16px; }
+.tech summary { cursor: pointer; color: var(--muted); }
+.tags { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+.tag { background: var(--panel-2); padding: 3px 12px; border-radius: 999px; font-size: 0.85rem; }
+
+.foot {
+  text-align: center;
+  color: var(--muted);
+  padding: 28px 20px 40px;
+  border-top: 1px solid #ffffff12;
+  font-size: 0.9rem;
+}
+.foot a:hover { color: var(--text); }
+
+@media (max-width: 520px) {
+  .hero { padding-top: 40px; }
+}

@@ -1,0 +1,79 @@
+{
+  "categories": [
+    { "id": "games", "label": "משחקים", "emoji": "🎮", "color": "#2563eb" },
+    { "id": "kids", "label": "ילדים ולמידה", "emoji": "🧒", "color": "#16a34a" },
+    { "id": "pro", "label": "כלים מקצועיים", "emoji": "🧠", "color": "#9333ea" }
+  ],
+  "apps": [
+    {
+      "slug": "flight-world",
+      "title": "עולם הטיסה",
+      "category": "games",
+      "emoji": "✈️",
+      "status": "live",
+      "featured": true,
+      "description": "סימולטור טיסה בדפדפן עם עמקים ונופים תלת ממדיים.",
+      "details": "משחק טיסה שרץ ישירות בדפדפן, בלי התקנה. טסים בין עמקים ונופים בתלת ממד.",
+      "tech": ["Three.js", "JavaScript"],
+      "image": "",
+      "url": "https://flight-world.vercel.app/",
+      "github": ""
+    },
+    {
+      "slug": "bodyland",
+      "title": "Bodyland",
+      "category": "kids",
+      "emoji": "🥦",
+      "status": "live",
+      "featured": true,
+      "description": "משחק תלת ממד לילדים שמלמד על ערכי תזונה בריאה.",
+      "details": "משחק תלת ממד לילדים שבו לומדים בצורה משחקית על ערכי תזונה בריאה.",
+      "tech": [],
+      "image": "",
+      "url": "https://bodyland.vercel.app/",
+      "github": ""
+    },
+    {
+      "slug": "nlpractice",
+      "title": "NLPractice",
+      "category": "pro",
+      "emoji": "💬",
+      "status": "live",
+      "featured": true,
+      "description": "סימולטור למטפלי NLP: מתרגלים מפגשי אימון ושיחה.",
+      "details": "אפליקציה בעברית (ימין לשמאל) למתרגלי NLP, שמדמה מפגשי אימון כדי לתרגל שיחה וטכניקות.",
+      "tech": ["React"],
+      "image": "",
+      "url": "https://nlpractice.vercel.app/",
+      "github": ""
+    },
+    {
+      "slug": "english-practice-jet2",
+      "title": "תרגול אנגלית – Jet 2, יחידה 1",
+      "category": "kids",
+      "emoji": "📘",
+      "status": "live",
+      "featured": false,
+      "description": "תרגול משחקי באנגלית לילדים לקראת מבחן בבית הספר.",
+      "details": "אפליקציית תרגול בעברית לילדים, עם אוצר מילים ותרגילים משחקיים לקראת מבחן באנגלית.",
+      "tech": ["HTML", "JavaScript"],
+      "image": "",
+      "url": "https://jet2-unit1-practice.vercel.app/",
+      "github": ""
+    },
+    {
+      "slug": "nlpractice-2",
+      "title": "NLPractice 2",
+      "category": "pro",
+      "emoji": "🚧",
+      "status": "building",
+      "featured": false,
+      "description": "הגרסה הבאה של הסימולטור – בבנייה.",
+      "details": "גרסה חדשה בפיתוח. עדיין לא סופית, ייתכנו תקלות. השרת רץ בחינם ב-Render, ולכן הטעינה הראשונה יכולה לקחת עד דקה.",
+      "tech": [],
+      "image": "",
+      "url": "https://nlpractice-2.onrender.com/",
+      "github": ""
+    }
+  ]
+}
