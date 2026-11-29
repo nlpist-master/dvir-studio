@@ -1,23 +1,19 @@
 import { useEffect, useState } from "react";
+import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import site from "./data/site.json";
 import data from "./data/apps.json";
 
 const { categories, apps } = data;
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
 
-// ניתוב פשוט לפי hash: #/  |  #/app/<slug>  |  #/about
-function useRoute() {
-  const read = () => window.location.hash.replace(/^#/, "") || "/";
-  const [route, setRoute] = useState(read);
+// כתובות נקיות: /  |  /<slug>  |  /about
+// במעבר בין עמודים גוללים לראש העמוד (אלא אם יש עוגן, כמו #apps)
+function ScrollToTop() {
+  const { pathname, hash } = useLocation();
   useEffect(() => {
-    const onChange = () => {
-      setRoute(read());
-      window.scrollTo(0, 0);
-    };
-    window.addEventListener("hashchange", onChange);
-    return () => window.removeEventListener("hashchange", onChange);
-  }, []);
-  return route;
+    if (!hash) window.scrollTo(0, 0);
+  }, [pathname, hash]);
+  return null;
 }
 
 function Cover({ app, big }) {
@@ -53,7 +49,7 @@ function StatusBadge({ status }) {
 function Card({ app }) {
   const cat = catById[app.category];
   return (
-    <a className="card" href={`#/app/${app.slug}`}>
+    <Link className="card" to={`/${app.slug}`}>
       <Cover app={app} />
       <div className="card-body">
         <div className="card-meta">
@@ -65,7 +61,7 @@ function Card({ app }) {
         <h3>{app.title}</h3>
         <p>{app.description}</p>
       </div>
-    </a>
+    </Link>
   );
 }
 
@@ -81,9 +77,9 @@ function Home() {
           <a className="btn primary" href="#apps">
             לצפייה באפליקציות
           </a>
-          <a className="btn" href="#/about">
+          <Link className="btn" to="/about">
             למגייסים ולהיכרות
-          </a>
+          </Link>
         </div>
       </section>
 
@@ -119,24 +115,25 @@ function Home() {
   );
 }
 
-function AppPage({ slug }) {
+function AppPage() {
+  const { slug } = useParams();
   const app = apps.find((a) => a.slug === slug);
   if (!app) {
     return (
       <section className="section narrow">
         <h2>האפליקציה לא נמצאה</h2>
-        <a className="btn" href="#/">
+        <Link className="btn" to="/">
           חזרה לדף הבית
-        </a>
+        </Link>
       </section>
     );
   }
   const cat = catById[app.category];
   return (
     <section className="section narrow">
-      <a className="back" href="#/">
+      <Link className="back" to="/">
         → חזרה לכל האפליקציות
-      </a>
+      </Link>
       <Cover app={app} big />
       <div className="card-meta" style={{ marginTop: 18 }}>
         <span className="chip-static">
@@ -178,9 +175,9 @@ function AppPage({ slug }) {
 function About() {
   return (
     <section className="section narrow">
-      <a className="back" href="#/">
+      <Link className="back" to="/">
         → חזרה לכל האפליקציות
-      </a>
+      </Link>
       <h1 className="app-title">על היוצר</h1>
       {site.about.map((p, i) => (
         <p key={i} className={i === 0 ? "lead" : ""}>
@@ -206,24 +203,26 @@ function About() {
 }
 
 export default function App() {
-  const route = useRoute();
-  let page;
-  if (route.startsWith("/app/")) page = <AppPage slug={route.slice(5)} />;
-  else if (route === "/about") page = <About />;
-  else page = <Home />;
-
   return (
     <>
+      <ScrollToTop />
       <header className="top">
-        <a className="brand" href="#/">
+        <Link className="brand" to="/">
           {site.brand}
-        </a>
+        </Link>
         <nav>
-          <a href="#/">אפליקציות</a>
-          <a href="#/about">אודות</a>
+          <Link to="/">אפליקציות</Link>
+          <Link to="/about">אודות</Link>
         </nav>
       </header>
-      <main>{page}</main>
+      <main>
+        <Routes>
+          <Route path="/" element={<Home />} />
+          <Route path="/about" element={<About />} />
+          <Route path="/:slug" element={<AppPage />} />
+          <Route path="*" element={<AppPage />} />
+        </Routes>
+      </main>
       <footer className="foot">
         <div>{site.credit}</div>
         <a href={`mailto:${site.email}`}>{site.email}</a>
