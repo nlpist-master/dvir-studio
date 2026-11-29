@@ -3,6 +3,9 @@ import { Link, Route, Routes, useLocation, useParams } from "react-router-dom";
 import site from "./data/site.json";
 import { categories, apps } from "./data/apps.js";
 const catById = Object.fromEntries(categories.map((c) => [c.id, c]));
+// בלוגו: המילה הראשונה בולטת, השאר בצבע ההדגשה ("Dvir" + "Studio")
+const [brandFirst, ...brandRestWords] = site.brand.split(" ");
+const brandRest = brandRestWords.join(" ");
 
 // כתובות נקיות: /  |  /<slug>  |  /about
 // במעבר בין עמודים גוללים לראש העמוד (אלא אם יש עוגן, כמו #apps)
@@ -127,10 +130,16 @@ function AppPage() {
     );
   }
   const cat = catById[app.category];
+  // "עוד מ-": קודם אפליקציות מאותה קטגוריה, אחר כך השאר, לפי הסדר באתר
+  const others = apps.filter((a) => a.slug !== app.slug);
+  const more = [
+    ...others.filter((a) => a.category === app.category),
+    ...others.filter((a) => a.category !== app.category),
+  ].slice(0, 3);
   return (
     <section className="section narrow">
-      <Link className="back" to="/">
-        → חזרה לכל האפליקציות
+      <Link className="btn all-apps" to="/">
+        → לכל האפליקציות
       </Link>
       <Cover app={app} big />
       <div className="card-meta" style={{ marginTop: 18 }}>
@@ -166,6 +175,23 @@ function AppPage() {
           </div>
         </details>
       )}
+
+      {more.length > 0 && (
+        <aside className="more" aria-labelledby="more-title">
+          <h2 id="more-title">עוד מ-{site.brand}</h2>
+          <div className="grid more-grid">
+            {more.map((a) => (
+              <Card key={a.slug} app={a} />
+            ))}
+          </div>
+        </aside>
+      )}
+
+      <div className="all-apps-bottom">
+        <Link className="btn all-apps" to="/">
+          → לכל האפליקציות
+        </Link>
+      </div>
     </section>
   );
 }
@@ -205,8 +231,13 @@ export default function App() {
     <>
       <ScrollToTop />
       <header className="top">
-        <Link className="brand" to="/">
-          {site.brand}
+        <Link className="brand" to="/" dir="ltr" aria-label={`${site.brand} – דף הבית`}>
+          <span className="brand-mark" aria-hidden="true">
+            {site.brand[0]}
+          </span>
+          <span>
+            {brandFirst} <span className="brand-accent">{brandRest}</span>
+          </span>
         </Link>
         <nav>
           <Link to="/">אפליקציות</Link>

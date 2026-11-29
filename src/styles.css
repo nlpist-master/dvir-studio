@@ -32,7 +32,19 @@ a { color: inherit; text-decoration: none; }
   backdrop-filter: blur(8px);
   border-bottom: 1px solid #ffffff12;
 }
-.brand { font-weight: 800; font-size: 1.15rem; }
+.brand { display: flex; align-items: center; gap: 9px; font-weight: 800; font-size: 1.15rem; }
+.brand-mark {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  background: var(--accent);
+  color: var(--bg);
+  font-size: 1.05rem;
+  line-height: 1;
+}
+.brand-accent { color: var(--accent); font-weight: 400; }
 .top nav { display: flex; gap: 18px; color: var(--muted); }
 .top nav a:hover { color: var(--text); }
 
@@ -100,6 +112,12 @@ a { color: inherit; text-decoration: none; }
 .card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .chip-static { font-size: 0.8rem; color: var(--muted); }
 .badge { font-size: 0.75rem; background: #f59e0b22; color: #fbbf24; border: 1px solid #f59e0b55; padding: 1px 9px; border-radius: 999px; }
+
+.all-apps { margin-bottom: 18px; }
+.all-apps-bottom { text-align: center; margin-top: 36px; }
+.more { margin-top: 44px; padding-top: 28px; border-top: 1px solid #ffffff12; }
+.more h2 { font-size: 1.3rem; margin: 0 0 16px; }
+.more-grid { grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 14px; }
 
 .back { display: inline-block; color: var(--muted); margin-bottom: 16px; }
 .back:hover { color: var(--text); }

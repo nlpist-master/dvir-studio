@@ -31,7 +31,7 @@ The whole UI is in `src/App.jsx`, styled by `src/styles.css` (dark theme, CSS va
 
 ## Roadmap (agreed with the owner, done in approved stages)
 
-3c: "back to all apps" buttons at the top and bottom, and a "More from Dvir Studio" strip. 4: local-only admin UI (`npm run admin`, bound to localhost, outside the Vite build) that edits the MD and catalog files, processes screenshots to 16:9 in `public/screenshots`, and runs git commit/push after a click confirmation. 5 (optional): Playwright screenshots. 6: favicon and logo (an English "Dvir Studio" wordmark with a "D" mark), a default share image, Hebrew meta tags, accessibility and mobile performance, and the major upgrades of react-router-dom and vite to clear the `npm audit` warnings.
+3c: "back to all apps" buttons at the top and bottom, a "More from Dvir Studio" strip, and the "D" square mark next to the header wordmark. 3d: rewrite the home hero and About texts (wording approved by the owner; he is a graduate, not a student; don't stress "I built" or "everything I built"), and fix which About button is primary. 4: local-only admin UI (`npm run admin`, bound to localhost, outside the Vite build) that edits the MD and catalog files, processes screenshots to 16:9 in `public/screenshots`, and runs git commit/push after a click confirmation. 5 (optional): Playwright screenshots. 6: favicon and logo (an English "Dvir Studio" wordmark with a "D" mark), a default share image, Hebrew meta tags, accessibility and mobile performance, and the major upgrades of react-router-dom and vite to clear the `npm audit` warnings.
 
 ## Working rules for this repo
 
