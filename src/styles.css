@@ -111,6 +111,9 @@ a { color: inherit; text-decoration: none; }
 
 .card-meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .chip-static { font-size: 0.8rem; color: var(--muted); }
+.price { font-size: 0.75rem; padding: 1px 9px; border-radius: 999px; border: 1px solid; }
+.price-free { color: #86efac; background: #22c55e1a; border-color: #22c55e55; }
+.price-paid { color: #d8b4fe; background: #a855f71f; border-color: #a855f766; }
 .badge { font-size: 0.75rem; background: #f59e0b22; color: #fbbf24; border: 1px solid #f59e0b55; padding: 1px 9px; border-radius: 999px; }
 
 .all-apps { margin-bottom: 18px; }

@@ -3,6 +3,7 @@ title: NLPractice 2
 category: pro
 emoji: 🚧
 status: building
+pricing: free
 featured: false
 description: הגרסה הבאה של הסימולטור – בבנייה.
 tech: []

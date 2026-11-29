@@ -15,7 +15,7 @@ Live site: https://dvir-studio.vercel.app
 4. סדר האפליקציות וקטגוריות: `src/content/catalog.json` (`order` היא רשימת ה-slugs לפי הסדר; אפליקציה שלא ברשימה מוצגת בסוף).
 5. שם מותג, טקסט "אודות" וקישורים: `src/data/site.json`.
 
-שדות של אפליקציה: `title`, `category`, `emoji`, `status` (`live` או `building`), `featured`, `description` (שורה אחת לכרטיס), `tech` (רשימה; ריקה = האזור הטכני מוסתר), `image`, `url`, `github`.
+שדות של אפליקציה: `title`, `category`, `emoji`, `status` (`live` או `building`), `pricing` (`free` = גישה חופשית, `paid` = בתשלום; חובה), `featured`, `description` (שורה אחת לכרטיס), `tech` (רשימה; ריקה = האזור הטכני מוסתר), `image`, `url`, `github`.
 
 ## הרצה מקומית
 ```

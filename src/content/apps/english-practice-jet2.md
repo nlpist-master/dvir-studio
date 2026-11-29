@@ -3,6 +3,7 @@ title: 'תרגול אנגלית – Jet 2, יחידה 1'
 category: kids
 emoji: 📘
 status: live
+pricing: free
 featured: false
 description: תרגול משחקי באנגלית לילדים לקראת מבחן בבית הספר.
 tech: [HTML, JavaScript]

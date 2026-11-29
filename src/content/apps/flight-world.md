@@ -3,6 +3,7 @@ title: עולם הטיסה
 category: games
 emoji: ✈️
 status: live
+pricing: free
 featured: true
 description: סימולטור טיסה בדפדפן עם עמקים ונופים תלת ממדיים.
 tech: [Three.js, JavaScript]

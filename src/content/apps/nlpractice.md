@@ -3,6 +3,7 @@ title: NLPractice
 category: pro
 emoji: 💬
 status: live
+pricing: free
 featured: true
 description: 'סימולטור למטפלי NLP: מתרגלים מפגשי אימון ושיחה.'
 tech: [React]

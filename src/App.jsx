@@ -42,6 +42,21 @@ function Cover({ app, big }) {
   );
 }
 
+const PRICING = {
+  free: { icon: "🔓", label: "גישה חופשית" },
+  paid: { icon: "💎", label: "בתשלום" },
+};
+
+function PricingBadge({ pricing }) {
+  const p = PRICING[pricing];
+  if (!p) return null;
+  return (
+    <span className={`price price-${pricing}`}>
+      <span aria-hidden="true">{p.icon}</span> {p.label}
+    </span>
+  );
+}
+
 function StatusBadge({ status }) {
   if (status !== "building") return null;
   return <span className="badge">🚧 בבנייה</span>;
@@ -57,6 +72,7 @@ function Card({ app }) {
           <span className="chip-static">
             {cat?.emoji} {cat?.label}
           </span>
+          <PricingBadge pricing={app.pricing} />
           <StatusBadge status={app.status} />
         </div>
         <h3>{app.title}</h3>
@@ -146,6 +162,7 @@ function AppPage() {
         <span className="chip-static">
           {cat?.emoji} {cat?.label}
         </span>
+        <PricingBadge pricing={app.pricing} />
         <StatusBadge status={app.status} />
       </div>
       <h1 className="app-title">{app.title}</h1>

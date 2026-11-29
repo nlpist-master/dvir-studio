@@ -6,6 +6,10 @@ import { marked } from "marked";
 
 export function parseAppMd(raw, slug) {
   const { attributes, body } = fm(raw);
+  // חובה לציין במפורש, כדי שאפליקציה בתשלום לא תסומן בטעות כחינמית
+  if (!["free", "paid"].includes(attributes.pricing)) {
+    throw new Error(`${slug}.md: השדה pricing חייב להיות free או paid (כרגע: ${attributes.pricing ?? "חסר"})`);
+  }
   return {
     ...attributes,
     slug,
